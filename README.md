@@ -1,6 +1,6 @@
 # compound-skills
 
-Two Claude Code skills for the parts of a feature that happen around the code. `prd-bake` questions you until every decision in a feature is made and written down. `compound-engineering` runs the loop around the build: plan, work, review, then write down what the work taught you so the next feature starts ahead.
+Claude Code skills for the parts of a feature that happen around the code, plus one feature worth building the same way on every site. `prd-bake` questions you until every decision in a feature is made and written down. `compound-engineering` runs the loop around the build: plan, work, review, then write down what the work taught you so the next feature starts ahead.
 
 Both come from the same habit. A plan that skips the questions gets them back later as rework, usually at the worst possible moment, in the middle of the build.
 
@@ -13,6 +13,7 @@ Both come from the same habit. A plan that skips the questions gets them back la
 | `prd-bake/SKILL.md`                      | Researches the codebase, asks numbered multiple-choice rounds (reply `1A, 2C`, or `rec` to take every recommendation), then writes `tasks/prd-[feature].md`    |
 | `prd-bake/references/mobile-first-ui.md` | The mandatory website UI rules (R1 to R13), Flexbox and Grid recipes, a bottom-nav pattern, banned patterns and the acceptance criteria every UI story carries |
 | `compound-engineering/SKILL.md`          | The Plan, Work, Review, Compound loop, built around one ladder: a lesson goes in a shared helper or a failing test before it goes in a sentence                |
+| `catalog-lightbox/SKILL.md`              | A catalog, menu or shop's items open in a lightbox that is a swipeable bottom sheet on phones, with `?item=` link previews. Ships the JS, CSS, Blade, scripts and tests |
 
 ## Install
 
@@ -22,9 +23,10 @@ Clone once, then link each skill into your global skills folder:
 git clone https://github.com/Justproof/compound-skills.git ~/.claude/compound-skills
 ln -s ~/.claude/compound-skills/prd-bake ~/.claude/skills/prd-bake
 ln -s ~/.claude/compound-skills/compound-engineering ~/.claude/skills/compound-engineering
+ln -s ~/.claude/compound-skills/catalog-lightbox ~/.claude/skills/catalog-lightbox
 ```
 
-That makes both available in every project Claude Code opens, and `git -C ~/.claude/compound-skills pull` updates them in place. For one project only, link into that project's `.claude/skills/` instead.
+That makes them available in every project Claude Code opens, and `git -C ~/.claude/compound-skills pull` updates them in place. For one project only, link into that project's `.claude/skills/` instead.
 
 ## Use it
 

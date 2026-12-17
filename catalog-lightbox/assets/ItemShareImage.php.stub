@@ -1,0 +1,34 @@
+<?php
+
+/*
+ * Paste into the item model. Pair with scripts/make-share-images.sh (writes public/images/og/{slug}.jpg and default.jpg).
+ */
+
+/** The link-preview picture for pages that are not about one item. */
+public const string DEFAULT_SHARE_IMAGE = 'images/og/default.jpg';
+
+/**
+ * The 1200 by 630 link-preview picture, or the site's own when the item has none.
+ */
+public function shareImage(): string
+{
+    $image = "images/og/{$this->slug}.jpg";
+
+    return is_file(public_path($image)) ? $image : self::DEFAULT_SHARE_IMAGE;
+}
+
+/*
+ * And in the list page's render(), Livewire 4 style:
+ *
+ *   // A link to an open item (?item=slug) previews that item. Only the first page load has it.
+ *   $sharedSlug = request()->query('item');
+ *   $shared = is_string($sharedSlug) ? $items->firstWhere('slug', $sharedSlug) : null;
+ *
+ *   ->layoutData([
+ *       'title' => $shared === null ? 'Catalog title | Site' : "{$shared->name} | Site",
+ *       'description' => $shared?->description ?? 'Catalog description',
+ *       'canonical' => route('home'),
+ *       'shareImage' => $shared?->shareImage() ?? Item::DEFAULT_SHARE_IMAGE,
+ *       'shareUrl' => $shared === null ? route('home') : route('home', ['item' => $shared->slug]),
+ *   ]);
+ */

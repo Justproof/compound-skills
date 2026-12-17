@@ -1,0 +1,114 @@
+/*
+ * Catalog lightbox styles, for Tailwind 4. Import after Tailwind in the site's app.css (or paste in).
+ * Expects theme colours `brand` and `ink`; rename them to the site's tokens.
+ * Source build: rentals.pcdrama.com resources/css/app.css (commits e1b931d to b4a1737).
+ */
+
+@layer components {
+    /* Safari on iPhone sizes a date field to its own content and leaves an empty one blank: let it take the column, and keep its height.
+       Only needed with the dates module; change `.field` to the site's input class. */
+    .field[type='date'] {
+        @apply cursor-pointer appearance-none;
+
+        &::-webkit-date-and-time-value {
+            min-height: 1.5em;
+            text-align: left;
+        }
+    }
+
+    /* Below lg: close bar, one scroll region, the pinned footer. From lg: photo and pills left, details and footer right. */
+    .lightbox {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas: 'close' 'scroll' 'footer';
+
+        @variant lg {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            grid-template-rows: minmax(0, 1fr) auto;
+            grid-template-areas: 'photo details' 'pills footer';
+        }
+    }
+
+    /* A filter pill with a thumbnail. The current item is filled. */
+    .lightbox-pill {
+        @apply flex min-h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-gray-400 bg-white py-1 pr-4 pl-2 font-medium whitespace-nowrap text-ink hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:bg-gray-100;
+
+        &[aria-current='true'] {
+            @apply border-brand bg-brand text-white;
+        }
+    }
+}
+
+/* sheet.js adds this while any sheet is open */
+html.sheet-open {
+    overflow: hidden;
+}
+
+/* How far the sheet is pulled down, 0 to 1: lightbox.js sets it while a finger drags, and the backdrop fades with it */
+@property --sheet-pull {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
+dialog[data-lightbox]::backdrop {
+    opacity: calc(1 - var(--sheet-pull, 0));
+}
+
+/* The pill row scrolls by finger, wheel or mouse drag, and fades out at its edges instead of showing a scrollbar */
+.lightbox-pills {
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (pointer: fine) {
+        cursor: grab;
+
+        &[data-dragging] {
+            cursor: grabbing;
+        }
+    }
+}
+
+/* Opening: below lg the sheet rises from the bottom edge, from lg the dialog settles in place */
+@media (prefers-reduced-motion: no-preference) {
+    dialog[data-lightbox][open] {
+        animation: lightbox-rise 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+
+        @variant lg {
+            animation: lightbox-settle 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+    }
+
+    dialog[data-lightbox][open]::backdrop {
+        animation: lightbox-dim 0.3s ease-out;
+    }
+}
+
+@keyframes lightbox-rise {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes lightbox-settle {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+}
+
+@keyframes lightbox-dim {
+    from {
+        opacity: 0;
+    }
+}
+
+/* A modal dialog sits in the top layer, over any page toast, so the lightbox shows its own confirmation.
+   Put data-toast on the site's toast element. */
+html:has(dialog[data-lightbox][open]) [data-toast] {
+    display: none;
+}
